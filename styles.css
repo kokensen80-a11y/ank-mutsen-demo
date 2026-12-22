@@ -1541,3 +1541,11 @@ body:not(.design-page) .naar-home, .design-page .naar-ontwerp {display:none}
   .gekozen img {height:112px}
   .gekozen li {font-size:15px;gap:8px}
 }
+
+/* Zachte schaduw onder de muts in de hero */
+.product #example {position:relative}
+#example::before {
+  content:"";position:absolute;z-index:-1;left:15%;top:78%;width:68%;height:15%;
+  transform:rotate(6deg);pointer-events:none;
+  background:radial-gradient(closest-side,#112b494a,#112b4926 45%,#112b4900);
+}
