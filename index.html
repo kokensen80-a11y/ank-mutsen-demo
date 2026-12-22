@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ank Mutsen | Handgemaakte mutsen in jouw kleuren</title>
-<meta name="claude:search" content="Website van Ank Mutsen met een 3D-configurator voor handgebreide mutsen. Bezoekers bladeren door het portfolio, kiezen kleuren voor de basis en drie ringen, draaien de muts rond en maken een aanvraag per e-mail klaar. Vrolijke vormgeving in lichtblauw, rood en donkerblauw. Ook te vinden als mutsenwinkel of beanie-ontwerper.">
+<meta name="claude:search" content="Website van Ank Mutsen met een 3D-configurator voor handgebreide mutsen. Bezoekers bladeren door het portfolio, kiezen kleuren voor de basis en drie ringen, draaien de muts rond en bestellen met een formulier. Vrolijke vormgeving in lichtblauw, rood en donkerblauw. Ook te vinden als mutsenwinkel of beanie-ontwerper.">
 <meta name="description" content="Ontwerp je eigen handgemaakte muts in 3D. Kies zelf de kleuren. Van elke muts gaat €10 naar het Prinses Máxima Centrum.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Ank Mutsen: ontwerp je eigen handgemaakte muts">
@@ -239,11 +239,11 @@
       <section class="block" id="vragen">
         <h2>Veelgestelde vragen</h2>
         <details>
-          <summary>Hoe vraag ik een muts aan?</summary>
+          <summary>Hoe bestel ik een muts?</summary>
           <div class="answer">
-            Kies de vier kleuren en tik op ‘Bekijk je ontwerp’. Vul je
-            hoofdomtrek in en maak de e-mail klaar. Controleer de kleurcodes en
-            verstuur de mail zelf. Ik neem daarna contact op over de voorraad,
+            Kies de vier kleuren en tik op ‘Bestel je muts’. Vul je gegevens en
+            hoofdomtrek in. Je bestelling komt dan als e-mail klaar te staan,
+            die je zelf verstuurt. Ik neem daarna contact op over de voorraad,
             betaling en levertijd.
           </div>
         </details>
@@ -266,7 +266,7 @@
           <div class="answer">
             Meet je hoofdomtrek met een soepel meetlint, net boven je
             wenkbrauwen en oren. Geef het aantal centimeters door bij je
-            aanvraag.
+            bestelling.
           </div>
         </details>
         <details>
@@ -390,12 +390,12 @@
           <div id="colors"></div>
           <small
             >De tinten zijn indicatief. Ik check de voorraad bij je
-            aanvraag.</small
+            bestelling.</small
           >
           <div class="between price">
             <b>€ 50</b><span>+ € 4,55 verzending</span>
           </div>
-          <button class="btn" id="order">Bekijk je ontwerp</button>
+          <button class="btn" id="order">Bestel je muts</button>
         </article>
         <div class="viewer">
           <div class="doek" id="doek"></div>
@@ -410,24 +410,25 @@
         </div>
       </section>
     </main>
-    <dialog id="summary">
+    <dialog id="summary" aria-labelledby="bestelTitel">
       <button id="closeDialog" aria-label="Sluiten">×</button>
-      <h2>Jouw muts</h2>
-      <p id="spec"></p>
-      <b>€ 54,55 inclusief verzending</b>
-      <p>Hiervan gaat € 10 naar het Prinses Máxima Centrum.</p>
+      <h2 id="bestelTitel">Bestel je muts</h2>
+      <div class="gekozen">
+        <img id="voorbeeld" alt="Jouw muts" hidden />
+        <ul id="spec" aria-label="Gekozen kleuren"></ul>
+        <button type="button" id="wijzig">Kleuren aanpassen</button>
+      </div>
       <form id="request">
-        <label
-          >Hoofdomtrek in cm
-          <input id="omtrek" type="number" inputmode="decimal" step=".1" min="1" max="100" required
-        /></label>
-        <p>
-          Je opent een conceptmail aan Michel. Er wordt nog niets verzonden of
-          betaald.
-        </p>
-        <button class="btn">Maak e-mail klaar</button>
+        <label>Naam<input id="naam" name="naam" autocomplete="name" required /></label>
+        <label>E-mailadres<input id="email" name="email" type="email" autocomplete="email" required /></label>
+        <label>Telefoonnummer<input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required /></label>
+        <label>Hoofdomtrek in cm<input id="omtrek" name="omtrek" type="number" inputmode="decimal" step="0.1" min="30" max="75" aria-describedby="meet" required /></label>
+        <p id="meet">Meet net boven je wenkbrauwen en oren.</p>
+        <p class="som"><b>€ 54,55</b> inclusief verzending. Hiervan gaat € 10 naar het Prinses Máxima Centrum.</p>
+        <button class="btn">Bestel via e-mail</button>
+        <p class="uitleg">Je bestelling opent als e-mail aan Michel. Verstuur die zelf. Betalen doe je pas na zijn reactie.</p>
         <p class="na" role="status" hidden>
-          Opende er geen e-mail? <button type="button" id="copy">Kopieer je aanvraag</button> en stuur hem naar info@ankmutsen.nl.
+          Opende er geen e-mail? <button type="button" id="copy">Kopieer je bestelling</button> en stuur hem naar info@ankmutsen.nl.
         </p>
       </form>
     </dialog>

@@ -82,23 +82,34 @@ function update() {
 $("reset").onclick = () => { choose(start); viewer?.begin(); };
 $("order").onclick = () => {
   viewer?.stop();
-  $("spec").textContent = labels.map((n, i) => n + "   ·   Katia " + colors[i]).join("\n");
+  $("spec").replaceChildren(...labels.map((n, i) => {
+    const li = document.createElement("li"), dot = document.createElement("i"), code = document.createElement("span");
+    dot.style.background = shades[colors[i]];
+    code.textContent = "Katia " + colors[i];
+    li.append(dot, n, code);
+    return li;
+  }));
+  $("voorbeeld").hidden = !viewer;
+  if (viewer) $("voorbeeld").src = viewer.foto();
   document.querySelector(".na").hidden = true;
   $("summary").showModal();
 };
-const aanvraag = () =>
-  "Hoi Michel,\n\nIk wil graag een Laidback beanie met deze kleuren aanvragen.\n\n" + $("spec").textContent +
-  "\nHoofdomtrek " + $("omtrek").value + " cm\n\nZijn deze kleuren beschikbaar en wat is de levertijd?\n\nGroeten,\n";
+const bestelling = () =>
+  "Hoi Michel,\n\nIk wil graag een Laidback beanie bestellen.\n\n" +
+  labels.map((n, i) => n + ": Katia " + colors[i]).join("\n") +
+  "\nHoofdomtrek: " + $("omtrek").value + " cm\n\nNaam: " + $("naam").value.trim() +
+  "\nE-mailadres: " + $("email").value.trim() + "\nTelefoonnummer: " + $("telefoon").value.trim() +
+  "\n\nZijn deze kleuren beschikbaar en wat is de levertijd?\n";
 $("request").onsubmit = (e) => {
   e.preventDefault();
   document.querySelector(".na").hidden = false;
-  location.href = "mailto:info@ankmutsen.nl?subject=Aanvraag%20Ank%20muts&body=" + encodeURIComponent(aanvraag());
+  location.href = "mailto:info@ankmutsen.nl?subject=Bestelling%20Ank%20muts&body=" + encodeURIComponent(bestelling());
 };
 $("copy").onclick = async (e) => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(aanvraag()); b.textContent = "Gekopieerd"; }
+  try { await navigator.clipboard.writeText(bestelling()); b.textContent = "Gekopieerd"; }
   catch { b.textContent = "Kopiëren lukt niet in deze browser"; }
-  setTimeout(() => (b.textContent = "Kopieer je aanvraag"), 2500);
+  setTimeout(() => (b.textContent = "Kopieer je bestelling"), 2500);
 };
 $("save").onclick = () => {
   const url = viewer.foto(), name = "Ank-" + colors.join("-") + ".png";
@@ -267,7 +278,7 @@ const dialog = $("summary");
       dialog.classList.remove("leaving");
     }, 185);
   }
-  $("closeDialog").onclick = dismiss;
+  $("closeDialog").onclick = $("wijzig").onclick = dismiss;
   dialog.oncancel = (e) => {
     e.preventDefault();
     dismiss();
