@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c7e6fb"/><g transform="translate(0.64 0.64) scale(0.98)"><g transform="rotate(9 32 32)">
-<clipPath id="k"><path id="d" d="M9 38C9 20 21 9 35 9C50 9 60 20 60 35C60 41 57 43 52 43L9 43Z"/></clipPath>
-<g clip-path="url(#k)"><path fill="#ef5a1c" d="M0 0h64v44H0z"/>
-<path fill="#fffdf6" d="M3 48C3 28 18 17 32 17C46 17 54 30 53 48Z"/>
-<path fill="#f49ab4" d="M1 54C1 35 16 25 29 25C41 25 49 37 48 54Z"/></g>
-<rect x="5" y="33" width="50" height="19" rx="7" fill="#cf243c"/>
-<path d="M15.5 38v9M24.5 38v9M33.5 38v9M42.5 38v9" stroke="#a5152c" stroke-width="2.6" stroke-linecap="round"/>
-</g></g></svg>
