@@ -1611,3 +1611,13 @@ footer .block .support {display:flex;align-items:center}
 .steunt img {display:block;width:auto;height:clamp(46px,7svh,68px)}
 @media (min-width:851px) and (max-height:690px) {.steunt {bottom:10px;padding:7px 12px} .steunt img {height:34px}}
 @media (max-width:850px) {.steunt {left:14px;bottom:12px;padding:7px 10px;border-radius:12px} .steunt img {height:36px}}
+
+/* Korte onderdelen op de homepage */
+.meer {display:inline-block;margin-top:34px}
+.rood#steun {background:var(--red);color:var(--paper)}
+.rood .amount {color:var(--paper)}
+.contactregel {display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:26px 40px;margin-top:56px;padding-top:34px;border-top:1px solid #ffffff44}
+.contactregel h3 {margin:0 0 10px;font:700 19px DM}
+.contactregel .mail {font:700 clamp(23px,2.5vw,34px) F,serif;letter-spacing:-.03em}
+.contactregel .socials {margin:0}
+.contactregel + .footline {margin-top:36px}

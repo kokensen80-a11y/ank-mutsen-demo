@@ -48,7 +48,7 @@ if ($("ontwerp")) ontwerppagina();
 if ($("sample")) hero();
 
 /* ---------- Portfolio ---------- */
-if ($("gallery")) MUTSEN.forEach(([name, ...codes], i) => {
+if ($("gallery")) MUTSEN.slice(0, $("gallery").dataset.aantal || MUTSEN.length).forEach(([name, ...codes], i) => {
   const link = document.createElement("a"), img = new Image(), action = document.createElement("span");
   link.href = "ontwerp.html#" + codes.join("-");
   img.alt = "";
