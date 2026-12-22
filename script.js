@@ -1,4 +1,4 @@
-// Ank Mutsen: homepage en ontwerppagina. Kleuren staan in kleuren.js.
+// Ank Mutsen: een script voor alle pagina's. Kleuren staan in kleuren.js.
 const $ = (id) => document.getElementById(id);
 const nav = document.querySelector("nav");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,6 +41,26 @@ const slides = [
   ["80", "101", "4", "23"],
 ];
 
+// oude links naar onderdelen van de homepage
+if (location.hash === "#ontwerp" && $("sample")) location.replace("ontwerp.html");
+
+if ($("ontwerp")) ontwerppagina();
+if ($("sample")) hero();
+
+/* ---------- Portfolio ---------- */
+if ($("gallery")) MUTSEN.forEach(([name, ...codes], i) => {
+  const link = document.createElement("a"), img = new Image(), action = document.createElement("span");
+  link.href = "ontwerp.html#" + codes.join("-");
+  img.alt = "";
+  img.width = img.height = 800;
+  if (i > 5) img.loading = "lazy";
+  img.src = "img/site" + (i < 6 ? (i + 1) % 6 : i) + ".jpg";
+  action.textContent = "Pas kleuren aan";
+  link.append(img, name, action);
+  $("gallery").append(link);
+});
+
+function ontwerppagina() {
 /* ---------- Ontwerppagina ---------- */
 const labels = ["Basis", "Ring A", "Ring N", "Ring K"], delen = ["basis", "a", "n", "k"];
 const shades = Object.fromEntries(palette), start = ["4", "67", "3", "101"];
@@ -50,8 +70,12 @@ try {
   const stored = JSON.parse(localStorage.ank);
   if (geldig(stored)) colors = stored;
 } catch {}
-const preset = new URLSearchParams(location.search).get("kleuren")?.split("-");
-if (geldig(preset)) colors = preset;
+// gekozen in het portfolio of de hero: ontwerp.html#4-67-3-101
+const preset = location.hash.slice(1).split("-");
+if (geldig(preset)) {
+  colors = preset;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+}
 
 labels.forEach((v, i) => {
   const b = document.createElement("button");
@@ -151,76 +175,11 @@ async function init() {
     $("msg").textContent = "De 3D-muts kon niet laden. Herlaad de pagina of probeer een andere browser.";
   }
 }
-
-/* ---------- Wisselen tussen homepage en ontwerppagina ---------- */
-let editing = false, clicked = false, homeScroll = 0;
-document.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) clicked = true; }, true);
-addEventListener("scroll", () => { if (!editing) homeScroll = scrollY; }, { passive: true });
-function route() {
-  const id = location.hash.slice(1), was = editing, link = clicked;
-  clicked = false;
-  editing = id === "ontwerp";
-  if (was !== editing) {
-    const y = homeScroll;
-    document.body.classList.toggle("design-page", editing);
-    $("home").hidden = editing;
-    $("studio").hidden = !editing;
-    if (editing) scrollTo({ top: 0, behavior: "instant" });
-    else {
-      viewer?.stop();
-      if (link) $(id)?.scrollIntoView({ behavior: "instant" });
-      else scrollTo({ top: y, behavior: "instant" });
-    }
-  }
-  if (editing) init();
-  highlight();
+update();
+init();
 }
 
-/* ---------- Homepage ---------- */
-const gallery = $("gallery");
-MUTSEN.forEach(([name, ...codes], i) => {
-  const button = document.createElement("button"), img = new Image(), action = document.createElement("span");
-  img.alt = name;
-  img.loading = "lazy";
-  img.width = img.height = 600;
-  img.src = "img/site" + (i < 6 ? (i + 1) % 6 : i) + ".jpg";
-  action.textContent = "Pas kleuren aan";
-  button.append(img, name, action);
-  button.onclick = () => { choose(codes); location.hash = "ontwerp"; };
-  gallery.append(button);
-});
-const stepWidth = () => gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
-function progress() {
-  if (!gallery.clientWidth) return;
-  const x = gallery.scrollLeft, step = stepWidth(), n = gallery.children.length;
-  const from = 1 + Math.round(x / step), to = Math.min(n, from + Math.max(1, Math.round(gallery.clientWidth / step)) - 1);
-  const label = (from === to ? from : from + "–" + to) + " / " + n;
-  if ($("position").textContent !== label) $("position").textContent = label;
-  $("prevHat").disabled = x < 2;
-  $("nextHat").disabled = x >= gallery.scrollWidth - gallery.clientWidth - 2;
-}
-const browse = (dir) => gallery.scrollBy({ left: dir * stepWidth(), behavior: reduced.matches ? "instant" : "smooth" });
-$("prevHat").onclick = () => browse(-1);
-$("nextHat").onclick = () => browse(1);
-gallery.addEventListener("keydown", (e) => {
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-  e.preventDefault();
-  const dir = e.key === "ArrowRight" ? 1 : -1;
-  if (e.target === gallery) browse(dir);
-  else (dir > 0 ? e.target.nextElementSibling : e.target.previousElementSibling)?.focus();
-});
-gallery.addEventListener("scroll", progress, { passive: true });
-new ResizeObserver(progress).observe(gallery);
-
-function highlight() {
-  const sections = ["home", "inspiratie", "materialen", "verhaal", "steun", "vragen", "contact"];
-  const id = editing ? "ontwerp"
-    : innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? "contact"
-    : sections.filter((key) => $(key).getBoundingClientRect().top <= innerHeight * 0.32).pop() || "home";
-  document.querySelectorAll("nav a,.dock a").forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
-}
-addEventListener("scroll", highlight, { passive: true });
-
+function hero() {
 /* Hero: elke seconde een andere kleur */
 const frames = slides.map((_, i) => {
   if (!i) return $("sample");
@@ -238,7 +197,7 @@ function advance() {
   slide = i;
   $("sample").src = i ? frames[i].src : eerste;
 }
-$("example").onclick = () => choose(slides[slide]);
+$("example").onclick = (e) => { e.currentTarget.href = "ontwerp.html#" + slides[slide].join("-"); };
 function playColors() {
   clearInterval(timer);
   if (running && onscreen && !document.hidden) timer = setInterval(advance, 1000);
@@ -252,6 +211,7 @@ reduced.onchange = () => { running = !reduced.matches; playColors(); };
 document.addEventListener("visibilitychange", playColors);
 new IntersectionObserver(([e]) => { onscreen = e.isIntersecting; playColors(); }).observe($("example"));
 playColors();
+}
 
 /* ---------- Menu, venster, vragen en animaties ---------- */
 function menuState(open) {
@@ -269,7 +229,7 @@ document.addEventListener("keydown", (ev) => {
 });
 
 const dialog = $("summary");
-{
+if (dialog) {
   function dismiss() {
     if (reduced.matches) return dialog.close();
     dialog.classList.add("leaving");
@@ -360,7 +320,7 @@ if (!reduced.matches) {
     { threshold: 0.04 },
   );
   for (const selector of [
-    "#gallery button",
+    "#gallery a",
     "#parts button",
     "#vragen details",
     ".socials a",
@@ -375,15 +335,11 @@ if (!reduced.matches) {
     });
   }
   document
-    .querySelectorAll(".dock a,nav a,.actions a,#gallery button")
+    .querySelectorAll(".dock a,nav a,.actions a,#gallery a")
     .forEach((el) =>
       el.addEventListener("click", () =>
         el.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 350 }),
       ),
     );
 }
-
-update();
-addEventListener("hashchange", route);
-route();
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");

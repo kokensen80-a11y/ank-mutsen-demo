@@ -191,11 +191,11 @@ h2 {
   display: block;
   margin-bottom: 12px;
 }
-#gallery button {
+#gallery a {
   font-weight: 700;
   text-align: left;
 }
-#gallery button:hover img {
+#gallery a:hover img {
   transform: translateY(-4px);
 }
 #gallery span {
@@ -568,7 +568,7 @@ input {
   #gallery img {
     border-radius: 16px;
   }
-  #gallery button {
+  #gallery a {
     font-size: 15px;
   }
   .story {
@@ -1265,7 +1265,7 @@ details[open] summary {
     .ribbon a:hover {
       translate: 0 -2px;
     }
-    #gallery button:hover img {
+    #gallery a:hover img {
       transform: translateY(-6px) rotate(-1deg);
     }
     #parts button:hover i,
@@ -1479,8 +1479,8 @@ details[open] summary {
   padding:10px 0 22px;margin-top:22px;
   scrollbar-color:var(--red) #e8e4de;scrollbar-width:thin;
 }
-#gallery button {scroll-snap-align:start;min-width:0}
-#gallery button:focus-visible {outline-offset:-3px}
+#gallery a {scroll-snap-align:start;min-width:0}
+#gallery a:focus-visible {outline-offset:-3px}
 #recensies {background:var(--sky);text-align:center}
 #recensies h2 {font:700 19px DM}
 #recensies figure {margin:0 auto 32px;max-width:890px}
@@ -1549,3 +1549,59 @@ body:not(.design-page) .naar-home, .design-page .naar-ontwerp {display:none}
   transform:rotate(6deg);pointer-events:none;
   background:radial-gradient(closest-side,#112b494a,#112b4926 45%,#112b4900);
 }
+
+
+/* ---------- Losse pagina's ---------- */
+@media (prefers-reduced-motion: no-preference) {@view-transition {navigation:auto}}
+.pagina main > section:first-child {padding-top:64px}
+.pagina h1 {font-size:clamp(44px,5vw,74px);margin:0 0 22px;text-wrap:balance}
+#steun h1 {font-size:clamp(37px,4.3vw,64px)}
+.blauw {background:var(--sky)}
+.roze, #steun {background:#ffdae0;color:var(--ink)}
+.amount {color:var(--red)}
+.kolommen {display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,5vw,72px)}
+.kolommen.twee, .kolommen.contact {grid-template-columns:1fr 1fr}
+.kolommen h2 {font-size:clamp(27px,2.6vw,36px);line-height:1.08;letter-spacing:-.04em;margin-bottom:14px}
+.kolommen p {margin:0 0 14px;font-size:18px}
+.groot {font:800 52px/1 F,serif;letter-spacing:-.04em}
+.citaat, #recensies {text-align:center}
+.citaat figure, #recensies figure {margin:0 auto;max-width:890px}
+#recensies figure {margin-bottom:28px}
+.citaat blockquote {margin:0 0 20px;font:650 clamp(28px,3.6vw,50px)/1.15 F,serif;letter-spacing:-.03em;text-wrap:balance}
+.citaat figcaption {font-weight:600}
+#gallery {grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 21px;overflow:visible;padding:0;margin-top:36px}
+#gallery a {font-weight:700}
+.contact .mail {font:700 clamp(24px,2.7vw,36px) F,serif;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:6px}
+.contact .socials {margin-top:30px}
+.contact .socials a {background:var(--ink);color:var(--paper)}
+.kaart {background:var(--sky);border-radius:28px;padding:clamp(24px,3vw,42px);align-self:start}
+.kaart p:last-child {margin:0}
+#vragen > p a {text-decoration:underline;text-underline-offset:4px}
+
+/* Einde van elke pagina */
+footer .block {padding:80px 0 44px}
+footer .slot {display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center;margin:0}
+footer .slot > div {margin:0}
+footer .slot p {margin:0 0 28px}
+footer .slot img {width:min(100%,430px);height:auto;display:block;margin:auto;transform:rotate(-6deg)}
+footer a.btn {text-decoration:none}
+footer .footline {margin:52px 0 0;padding-top:26px;border-top:1px solid #ffffff44;flex-direction:row-reverse}
+footer .support {display:flex;gap:16px;font-weight:700;text-decoration:none}
+@media (max-width:900px) {
+  .kolommen {grid-template-columns:1fr 1fr}
+  footer .footline {flex-direction:column;align-items:flex-start;gap:24px}
+}
+@media (max-width:850px) {
+  .pagina main > section:first-child {padding-top:44px}
+  .pagina main > section.block:first-child {padding-top:104px}
+  #gallery {grid-template-columns:1fr 1fr;gap:22px 12px}
+  #gallery span {display:block;float:none;font-size:14px}
+  .kolommen, .kolommen.twee, .kolommen.contact {grid-template-columns:minmax(0,1fr);gap:30px}
+  footer .block {padding:60px 0 calc(110px + env(safe-area-inset-bottom))}
+  footer .slot {grid-template-columns:minmax(0,1fr);gap:20px}
+  footer .slot img {width:min(76%,300px)}
+}
+@media (min-width:851px) {.pagina main > section.block:first-child {padding-top:164px}}
+.kaart p + h2 {margin-top:30px}
+footer .block .btn {display:inline-flex}
+footer .block .support {display:flex;align-items:center}
