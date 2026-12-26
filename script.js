@@ -8,22 +8,22 @@ const ingesloten = self !== top; // voorbeeldversie in een venster van een ander
 const MUTSEN = [
   ["Avondblauw", "113", "68", "101", "68"],
   ["Kersenrood", "108", "4", "21", "4"],
-  ["Pastel", "11", "97", "67", "68"],
-  ["Karamel", "35", "10", "46", "10"],
-  ["Regenboog", "108", "4", "80", "82"],
+  ["Pastel", "11", "68", "67", "45"],
+  ["Karamel", "37", "10", "46", "10"],
+  ["Regenboog", "108", "4", "80", "109"],
   ["Olijfgroen", "70", "80", "101", "4"],
-  ["Duin", "81", "57", "113", "98"],
+  ["Duin", "81", "99", "113", "68"],
   ["Sintels", "108", "101", "113", "101"],
-  ["Nazomer", "21", "80", "108", "10"],
-  ["Dennengroen", "108", "81", "82", "3"],
+  ["Nazomer", "71", "80", "108", "10"],
+  ["Dennengroen", "108", "81", "115", "3"],
   ["Noordzee", "108", "101", "98", "10"],
   ["Heide", "11", "81", "101", "3"],
-  ["Herfst", "46", "80", "35", "21"],
-  ["IJsblauw", "1", "101", "98", "73"],
+  ["Herfst", "47", "80", "35", "21"],
+  ["IJsblauw", "1", "101", "68", "73"],
   ["Grafiet", "108", "101", "69", "10"],
-  ["Lentelucht", "113", "81", "3", "107"],
-  ["Bergtop", "69", "21", "3", "101"],
-  ["Framboos", "107", "108", "57", "108"],
+  ["Lentelucht", "113", "109", "3", "4"],
+  ["Bergtop", "69", "51", "3", "101"],
+  ["Framboos", "4", "108", "57", "108"],
   ["Koningsblauw", "99", "80", "108", "4"],
   ["Nachtvorst", "108", "1", "3", "10"],
   ["Lavendel", "3", "102", "98", "102"],
@@ -63,7 +63,7 @@ if ($("gallery")) MUTSEN.slice(0, $("gallery").dataset.aantal || MUTSEN.length).
 function ontwerppagina() {
 /* ---------- Ontwerppagina ---------- */
 const labels = ["Basis", "Ring A", "Ring N", "Ring K"], delen = ["basis", "a", "n", "k"];
-const shades = Object.fromEntries(palette), start = ["4", "67", "3", "101"];
+const shades = Object.fromEntries(palette), namen = Object.fromEntries(palette.map(([c, , n]) => [c, n])), kleurnaam = (c) => c + " " + namen[c], start = ["4", "67", "3", "101"];
 const geldig = (c) => Array.isArray(c) && c.length === 4 && c.every((x) => Object.hasOwn(shades, x));
 let colors = start.slice(), active = 0, viewer = null, saver = null;
 try {
@@ -83,10 +83,10 @@ labels.forEach((v, i) => {
   b.onclick = () => { active = i; update(); };
   $("parts").append(b);
 });
-palette.forEach(([code, c]) => {
+palette.forEach(([code, c, n]) => {
   const b = document.createElement("button");
   b.style.setProperty("--c", c);
-  b.title = "Katia " + code;
+  b.title = "Katia " + code + " " + n;
   b.setAttribute("aria-label", b.title);
   b.onclick = () => { colors[active] = code; update(); };
   $("colors").append(b);
@@ -96,10 +96,10 @@ function update() {
   [...$("parts").children].forEach((b, i) => {
     b.style.setProperty("--c", shades[colors[i]]);
     b.setAttribute("aria-pressed", active === i);
-    b.setAttribute("aria-label", labels[i] + ", kleur " + colors[i]);
+    b.setAttribute("aria-label", labels[i] + ", kleur " + kleurnaam(colors[i]));
   });
   [...$("colors").children].forEach((b, i) => b.setAttribute("aria-pressed", palette[i][0] === colors[active]));
-  $("chosen").textContent = labels[active] + " · Katia " + colors[active];
+  $("chosen").textContent = labels[active] + " · " + kleurnaam(colors[active]);
   try { localStorage.ank = JSON.stringify(colors); } catch {}
   delen.forEach((d, i) => viewer?.kleur(d, shades[colors[i]]));
 }
@@ -109,8 +109,8 @@ $("order").onclick = () => {
   $("spec").replaceChildren(...labels.map((n, i) => {
     const li = document.createElement("li"), dot = document.createElement("i"), code = document.createElement("span");
     dot.style.background = shades[colors[i]];
-    code.textContent = "Katia " + colors[i];
-    li.append(dot, n, code);
+    code.textContent = kleurnaam(colors[i]);
+    li.append(dot, n.replace(" ", "\u00a0"), code);
     return li;
   }));
   $("voorbeeld").hidden = !viewer;
@@ -120,7 +120,7 @@ $("order").onclick = () => {
 };
 const bestelling = () =>
   "Hoi Michel,\n\nIk wil graag een Laidback beanie bestellen.\n\n" +
-  labels.map((n, i) => n + ": Katia " + colors[i]).join("\n") +
+  labels.map((n, i) => n + ": Katia " + kleurnaam(colors[i])).join("\n") +
   "\nHoofdomtrek: " + $("omtrek").value + " cm\n\nNaam: " + $("naam").value.trim() +
   "\nE-mailadres: " + $("email").value.trim() + "\nTelefoonnummer: " + $("telefoon").value.trim() +
   "\n\nZijn deze kleuren beschikbaar en wat is de levertijd?\n";

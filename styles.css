@@ -1627,3 +1627,6 @@ footer .block .support {display:flex;align-items:center}
 header .btn svg {width:22px;height:22px}
 .ribbon svg {stroke-width:1.6}
 @media (max-width:850px) {.ribbon {align-items:flex-start}}
+.photos img {height:auto}
+#spec li i {flex:none}
+@media (max-width:560px) {.gekozen {display:block} .gekozen #voorbeeld {display:block;width:min(58%,190px);margin:0 auto 8px}}
