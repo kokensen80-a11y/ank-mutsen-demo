@@ -1636,3 +1636,13 @@ header .btn svg {width:22px;height:22px}
 .thread path {stroke:var(--oud)}
 .ribbon i {color:var(--oud)}
 footer {border-top:5px solid var(--oud)}
+
+/* Uitleg hoofdomtrek */
+.meetvideo {display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1;border-radius:22px;background:#c7e6fb;margin-top:14px}
+.meethulp {grid-column:1/-1;margin-top:-10px}
+#request .meethulp #meet {margin:0}
+.meethulp summary {cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.meethulp summary::-webkit-details-marker {display:none}
+.meethulp .meetvideo {max-width:none;margin:4px 0 0}
+.meethulp details {border:0;padding:0}
+.meethulp summary::after {content:none !important}

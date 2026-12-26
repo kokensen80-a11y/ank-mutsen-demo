@@ -343,3 +343,9 @@ if (!reduced.matches) {
     );
 }
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+/* Meetvideo: speelt zodra je de uitleg opent */
+for (const v of document.querySelectorAll(".meetvideo")) {
+  const d = v.closest("details");
+  d.addEventListener("toggle", () => { if (!d.open) v.pause(); else if (!reduced.matches) v.play().catch(() => {}); });
+  if (dialog) dialog.addEventListener("close", () => v.pause());
+}
