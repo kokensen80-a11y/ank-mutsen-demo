@@ -158,7 +158,7 @@ async function init() {
   if (laden) return;
   laden = true;
   try {
-    await Promise.all([script("vendor/viewer.js"), script("model/muts.js")]);
+    await Promise.all([script("vendor/viewer.js?v=3670817b"), script("model/muts.js")]);
     viewer = await AnkViewer.start($("doek"), {
       base64: window.ANK_MODEL,
       kleuren: Object.fromEntries(delen.map((d, i) => [d, shades[colors[i]]])),
