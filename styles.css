@@ -1630,3 +1630,9 @@ header .btn svg {width:22px;height:22px}
 .photos img {height:auto}
 #spec li i {flex:none}
 @media (max-width:560px) {.gekozen {display:block} .gekozen #voorbeeld {display:block;width:min(58%,190px);margin:0 auto 8px}}
+
+/* Knipoog naar Michels oude huiskleur: een blauwgroene wollen draad */
+:root {--oud:#529dad}
+.thread path {stroke:var(--oud)}
+.ribbon i {color:var(--oud)}
+footer {border-top:5px solid var(--oud)}
