@@ -180,24 +180,34 @@ const script = (src) => new Promise((ja, nee) => {
   s.src = src; s.onload = ja; s.onerror = nee;
   document.head.append(s);
 });
+// Het model als ingepakt bestand; uitpakken gebeurt buiten de pagina om. Lukt dat niet (oude browser), dan de versie als script.
+async function model() {
+  try {
+    const r = await fetch("model/muts.bin?v=bf46f0e2");
+    if (!r.ok) throw 0;
+    return { model: await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() };
+  } catch { await script("model/muts.js"); const base64 = window.ANK_MODEL; delete window.ANK_MODEL; return { base64 }; }
+}
 async function init() {
   if (laden) return;
   laden = true;
   try {
-    await Promise.all([script("vendor/viewer.js?v=cd02e403"), script("model/muts.js")]);
+    // laden begint meteen, het zware werk pas als de pagina rustig in beeld staat
+    const [bron] = await Promise.all([model(), script("vendor/viewer.js?v=db24c637"), new Promise((r) => setTimeout(r, 650))]);
     viewer = await AnkViewer.start($("doek"), {
-      base64: window.ANK_MODEL,
+      ...bron,
       kleuren: Object.fromEntries(delen.map((d, i) => [d, shades[colors[i]]])),
       opKies: (d) => { active = delen.indexOf(d); update(); },
       opDraai: (v) => ($("spin").textContent = v ? "Pauzeren" : "360° draaien"),
     });
-    delete window.ANK_MODEL;
+    update();
+    $("doek").classList.add("klaar");
     $("msg").hidden = true;
     $("spin").hidden = false;
     $("save").hidden = ingesloten && !saver;
-    update();
   } catch (e) {
     console.error(e);
+    $("msg").classList.add("mis");
     $("msg").textContent = "De 3D-muts kon niet laden. Herlaad de pagina of probeer een andere browser.";
   }
 }
@@ -237,6 +247,16 @@ reduced.onchange = () => { running = !reduced.matches; playColors(); };
 document.addEventListener("visibilitychange", playColors);
 new IntersectionObserver(([e]) => { onscreen = e.isIntersecting; playColors(); }).observe($("example"));
 playColors();
+}
+
+/* De ontwerppagina vast ophalen zodra iemand naar de knop gaat */
+if (!$("doek") && !ingesloten && !navigator.connection?.saveData) {
+  const vast = (e) => {
+    if (!e.target.closest?.('a[href*="ontwerp"]')) return;
+    for (const t of ["pointerover", "touchstart", "focusin"]) removeEventListener(t, vast);
+    for (const href of ["vendor/viewer.js?v=db24c637", "model/muts.bin?v=bf46f0e2"]) document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", as: href.includes(".js") ? "script" : "fetch", href }));
+  };
+  for (const t of ["pointerover", "touchstart", "focusin"]) addEventListener(t, vast, { passive: true });
 }
 
 /* ---------- Menu, venster, vragen en animaties ---------- */

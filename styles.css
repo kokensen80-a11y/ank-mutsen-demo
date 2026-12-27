@@ -1726,3 +1726,17 @@ footer {border-top:5px solid var(--oud)}
 .tekst .datum {margin-top:34px;font-size:15px}
 .wettelijk a {display:inline-block;padding:6px 0;margin-right:18px}
 #kassa .klein a {text-decoration:underline;text-underline-offset:3px}
+
+/* 3D-muts: eerst dezelfde muts in lichte wol, op precies dezelfde plek; daarna zacht over in de gekozen kleuren.
+   De maten horen bij de camera in src/viewer.js (functie maat). */
+#doek {container-type:size}
+#alvast {position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,127.7cqh);height:auto;aspect-ratio:1;opacity:.75;pointer-events:none;transition:opacity .4s .5s}
+@container (min-width:700px) {#alvast {width:min(100cqw,105.6cqh)}}
+#doek canvas {position:absolute;inset:0;opacity:0;transition:opacity .6s cubic-bezier(.4,0,.3,1)}
+#doek.klaar canvas {opacity:1}
+#doek.klaar #alvast {opacity:0}
+#msg:not(.mis) {inset:auto 0 17%;padding:0;font-size:15px;animation:laat .5s 1.6s backwards}
+#msg.mis {inset:auto 8% 22%}
+@keyframes laat {from {opacity:0}}
+@media (prefers-reduced-motion:no-preference) {#doek:not(.klaar) #alvast {animation:ademt 1.8s ease-in-out infinite alternate}}
+@keyframes ademt {to {opacity:.5}}
