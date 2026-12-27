@@ -44,7 +44,7 @@ if ($("bedankt")) (async () => {
     try {
       const r = await fetch("/api/bestelling?code=" + encodeURIComponent(code)), d = await r.json();
       if (r.status === 404) return toon("Niet gevonden", d.fout, "contact.html", "Stel een vraag");
-      if (d.betaling === "betaald") { mand.zet([]); return toon("Bedankt voor je bestelling!", `Je betaling is binnen en ik ga voor je breien. Je bestelnummer is ${d.nummer}. Je krijgt een bevestiging per e-mail.`, "index.html", "Naar home"); }
+      if (d.betaling === "betaald") { mand.zet([]); return toon("Bedankt voor je bestelling!", `Je betaling is binnen en ik ga voor je breien. Dat duurt gemiddeld 2 weken. Je bestelnummer is ${d.nummer}. Je krijgt een bevestiging per e-mail.`, "index.html", "Naar home"); }
       if (d.betaling === "terugbetaald") return toon("Je geld is terugbetaald", `Bestelling ${d.nummer} is terugbetaald.`, "index.html", "Naar home");
       if (d.betaling === "mislukt") return toon("De betaling is niet gelukt", "Er is niets afgeschreven. Je mutsen zitten nog in je winkelmand.", "winkelmand.html", "Probeer het opnieuw");
     } catch {}
