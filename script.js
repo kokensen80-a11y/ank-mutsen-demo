@@ -304,56 +304,25 @@ for (const item of document.querySelectorAll("details")) {
     };
   };
 }
+// Wat bij het openen al in beeld staat, blijft gewoon staan. Alleen wat lager op de pagina staat,
+// wacht onzichtbaar en komt een keer rustig in beeld zodra je erheen scrolt.
 if (!reduced.matches) {
-  const show = (el, delay) =>
-    el.animate(
-      [
-        { opacity: 0, translate: "0 16px" },
-        { opacity: 1, translate: "0 0" },
-      ],
-      {
-        duration: 560,
-        delay,
-        easing: "cubic-bezier(.2,.7,.25,1)",
-        fill: "backwards",
-      },
-    );
-  document
-    .querySelectorAll(".copy h1,.copy p,.actions,.product")
-    .forEach((el, i) => show(el, i * 90));
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          const node = entry.target;
-          observer.unobserve(node);
-          show(node, Number(node.dataset.delay || 0));
+  const wacht = new Map(),
+    kijker = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries)
+        if (isIntersecting) {
+          kijker.unobserve(target);
+          wacht.get(target).play();
         }
-    },
-    { threshold: 0.04 },
-  );
-  for (const selector of [
-    "#gallery a",
-    "#parts button",
-    "#vragen details",
-    ".socials a",
-    ".story>div",
-    ".block h2",
-    ".ribbon>span",
-    ".ribbon>a",
-  ]) {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      el.dataset.delay = (i % 6) * 60;
-      observer.observe(el);
     });
-  }
-  document
-    .querySelectorAll(".dock a,nav a,.actions a,#gallery a")
-    .forEach((el) =>
-      el.addEventListener("click", () =>
-        el.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 350 }),
-      ),
-    );
+  for (const groep of ["#gallery a", "#parts button", "#vragen details", ".socials a", ".story>div", ".block h2", ".ribbon>span", ".ribbon>a"])
+    document.querySelectorAll(groep).forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: (i % 6) * 50, easing: "ease-out", fill: "backwards" });
+      a.pause();
+      wacht.set(el, a);
+      kijker.observe(el);
+    });
 }
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 /* Meetvideo: speelt zodra je de uitleg opent */
