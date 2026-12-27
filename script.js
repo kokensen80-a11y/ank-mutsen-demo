@@ -304,25 +304,25 @@ for (const item of document.querySelectorAll("details")) {
     };
   };
 }
-// Wat bij het openen al in beeld staat, blijft gewoon staan. Alleen wat lager op de pagina staat,
-// wacht onzichtbaar en komt een keer rustig in beeld zodra je erheen scrolt.
-if (!reduced.matches) {
-  const wacht = new Map(),
-    kijker = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries)
-        if (isIntersecting) {
-          kijker.unobserve(target);
-          wacht.get(target).play();
-        }
-    });
-  for (const groep of ["#gallery a", "#parts button", "#vragen details", ".socials a", ".story>div", ".block h2", ".ribbon>span", ".ribbon>a"])
-    document.querySelectorAll(groep).forEach((el, i) => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: (i % 6) * 50, easing: "ease-out", fill: "backwards" });
-      a.pause();
-      wacht.set(el, a);
-      kijker.observe(el);
-    });
+// Infaden. De css verbergt deze onderdelen al voordat de pagina getekend wordt (html.js), zodat je ze nooit
+// even ziet en ze daarna pas binnenkomen. Dezelfde lijst staat in styles.css.
+if (document.documentElement.classList.contains("js")) {
+  window.binnen = true;
+  const toon = (el, nr) => {
+    kijker.unobserve(el);
+    el.style.setProperty("--wacht", Math.min(nr, 6) * 80 + "ms");
+    el.classList.add("in");
+  };
+  const kijker = new IntersectionObserver((entries) => {
+    let nr = 0;
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting || target.classList.contains("in")) continue;
+      // foto's die naast elkaar staan komen samen, ook als je er nog opzij heen moet vegen
+      const rij = target.closest("#gallery") ? [...target.parentElement.children].filter((x) => Math.abs(x.offsetTop - target.offsetTop) < 5) : [target];
+      for (const el of rij) if (!el.classList.contains("in")) toon(el, nr++);
+    }
+  });
+  document.querySelectorAll(".copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, #gallery a, #vragen > details, footer .slot > *, footer .socials a").forEach((el) => kijker.observe(el));
 }
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 /* Meetvideo: speelt zodra je de uitleg opent */

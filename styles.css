@@ -1709,3 +1709,10 @@ footer {border-top:5px solid var(--oud)}
 .demomelding button {display:block;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 .pagina .winkel:has(+ .demomelding) {min-height:0;padding-bottom:34px}
 .winkel + .demomelding {max-width:620px;margin:0 6% 130px;background:var(--sky)}
+
+/* ---------- Infaden: verborgen vanaf het eerste beeld, script.js laat ze binnenkomen ---------- */
+@media screen {
+  .js :is(.copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, #gallery a, #vragen > details, footer .slot > *, footer .socials a):not(.in) {opacity:0}
+}
+.in {animation:binnenkomen .7s var(--wacht,0ms) cubic-bezier(.2,.7,.25,1) backwards}
+@keyframes binnenkomen {from {opacity:0;translate:0 18px}}
