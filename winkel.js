@@ -27,7 +27,7 @@ if ($("kassa")) {
   kassa.onsubmit = async (e) => {
     e.preventDefault(); fout(""); $("betaal").disabled = true;
     try {
-      const r = await fetch("/api/bestel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ klant: Object.fromEntries(new FormData(kassa)), mutsen: mand.lees().map(({ kleuren, omtrek }) => ({ kleuren, omtrek })) }) });
+      const r = await fetch("/api/bestel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ klant: Object.fromEntries(new FormData(kassa)), mutsen: mand.lees().map(({ kleuren, omtrek, foto }) => ({ kleuren, omtrek, foto })) }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.fout);
       location.href = d.url;

@@ -139,15 +139,27 @@ $("maat").onsubmit = async (e) => {
   location.href = "winkelmand.html";
 };
 addEventListener("pageshow", () => ($("order").disabled = false));
-// een klein plaatje van de muts voor in de winkelmand
+// een foto van de muts, voor de winkelmand en voor de app van Michel: strak uitgesneden, altijd vanuit dezelfde hoek
 async function plaatje() {
   if (!viewer) return "";
-  const im = new Image(), c = document.createElement("canvas");
-  im.src = viewer.foto();
+  const im = new Image(), c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+  im.src = viewer.foto(true);
   await im.decode();
-  c.width = 360; c.height = Math.round((360 * im.height) / im.width);
-  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-  return c.toDataURL("image/webp", 0.8);
+  const w = (c.width = 400), h = (c.height = Math.round((400 * im.height) / im.width));
+  g.drawImage(im, 0, 0, w, h);
+  const p = g.getImageData(0, 0, w, h).data;
+  let l = w, r = 0, t = h, o = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 40) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); o = Math.max(o, y + 1); }
+  if (r <= l) return "";
+  const s = im.width / w, bw = (r - l) * s, bh = (o - t) * s, k = Math.min(610 / bw, 450 / bh);
+  c.width = 640; c.height = 480;
+  g.imageSmoothingQuality = "high";
+  g.drawImage(im, l * s, t * s, bw, bh, (640 - bw * k) / 2, (480 - bh * k) / 2, bw * k, bh * k);
+  const url = c.toDataURL("image/webp", 0.82);
+  if (url.startsWith("data:image/webp")) return url;
+  // Safari kent geen webp: dan jpeg, op het blauw van de site
+  g.globalCompositeOperation = "destination-over"; g.fillStyle = "#c7e6fb"; g.fillRect(0, 0, 640, 480);
+  return c.toDataURL("image/jpeg", 0.85);
 }
 $("save").onclick = () => {
   const url = viewer.foto(), name = "Ank-" + colors.join("-") + ".png";
@@ -172,7 +184,7 @@ async function init() {
   if (laden) return;
   laden = true;
   try {
-    await Promise.all([script("vendor/viewer.js?v=3670817b"), script("model/muts.js")]);
+    await Promise.all([script("vendor/viewer.js?v=cd02e403"), script("model/muts.js")]);
     viewer = await AnkViewer.start($("doek"), {
       base64: window.ANK_MODEL,
       kleuren: Object.fromEntries(delen.map((d, i) => [d, shades[colors[i]]])),
