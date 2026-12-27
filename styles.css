@@ -1637,6 +1637,48 @@ header .btn svg {width:22px;height:22px}
 .ribbon i {color:var(--oud)}
 footer {border-top:5px solid var(--oud)}
 
+/* ---------- Winkelmand en afrekenen ---------- */
+.mandje {display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;font-weight:700}
+.mandje:not([hidden]) + .btn {margin-left:6px}
+.pagina .winkel {padding-top:150px;min-height:80svh}
+.pagina .winkel h1 {font-size:clamp(40px,4.4vw,62px)}
+.afrekenen {display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:start}
+#mutsen {list-style:none;margin:0 0 18px;padding:0}
+#mutsen > li {display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1.5px solid #112b4922}
+#mutsen img {width:100%;aspect-ratio:1;object-fit:contain;padding:6px;background:var(--sky);border-radius:20px}
+#mutsen b, #mutsen span {display:block}
+#mutsen button {min-height:40px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.stalen {list-style:none;margin:8px 0 2px;padding:0;font-size:15px}
+.stalen li {display:flex;align-items:center;gap:8px}
+.stalen i {flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+#som {margin:26px 0 0}
+#som div {display:flex;justify-content:space-between;padding:4px 0}
+#som dd {margin:0}
+#som .totaal {font-weight:750;font-size:22px;border-top:1.5px solid #112b4922;margin-top:8px;padding-top:12px}
+#som p {margin:6px 0 0}
+#kassa {display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--sky);border-radius:28px;padding:30px}
+#kassa h2 {font-size:clamp(28px,2.6vw,36px);margin:0 0 4px}
+#kassa h2, #kassa .heel {grid-column:1/-1}
+#kassa p {margin:0}
+#kassa label {display:grid;gap:6px;font-weight:650;min-width:0}
+#kassa input {width:100%;min-width:0;height:50px;padding:0 15px;font-size:17px;background:white;border:1.5px solid #6f8094;border-radius:14px}
+#kassa input:focus {outline:3px solid #112b4933;border-color:var(--ink)}
+.klein {font-size:15px}
+.fout {color:#a3142a;font-weight:650}
+#betaal:disabled {opacity:.55}
+.winkel .btn {justify-self:start}
+#kassa .btn {justify-self:stretch;justify-content:center}
+.proef {max-width:520px;margin:auto;padding:80px 24px;display:grid;gap:14px;justify-items:start}
+.proef h1 {margin:0}
+.lijnknop {min-height:48px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:850px) {
+  .pagina .winkel {padding:104px 0 130px}
+  .afrekenen {grid-template-columns:minmax(0,1fr);gap:32px}
+  #mutsen > li {grid-template-columns:96px 1fr auto;gap:14px;align-items:start}
+  #kassa {padding:22px 18px}
+  .mandje {padding:0 4px;margin-left:auto}
+}
+@media (max-width:420px) {header .mandje:not([hidden]) + .btn {padding-inline:14px;font-size:0;gap:0}}
 /* Uitleg hoofdomtrek */
 .meetvideo {display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1;border-radius:22px;background:#c7e6fb;margin-top:14px}
 .maatrij {display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin-top:14px}
@@ -1660,3 +1702,10 @@ footer {border-top:5px solid var(--oud)}
 #request label:nth-of-type(3) {grid-column:1/-1}
 @media (max-width:850px) {#omtrek {scroll-margin:calc(100px + clamp(245px,35svh,410px)) 0 110px}}
 @media (max-width:430px) {.maatrij {column-gap:7px} .maatrij label {font-size:16px} #hoemeet {font-size:14px} .maatrij .cm {gap:6px} #omtrek {width:58px;padding:0 7px}}
+
+/* Alleen in de openbare demo */
+.demomelding {background:var(--paper);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.45}
+#kassa .demomelding {grid-column:1/-1}
+.demomelding button {display:block;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.pagina .winkel:has(+ .demomelding) {min-height:0;padding-bottom:34px}
+.winkel + .demomelding {max-width:620px;margin:0 6% 130px;background:var(--sky)}

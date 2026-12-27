@@ -41,6 +41,18 @@ const slides = [
   ["80", "101", "4", "23"],
 ];
 
+/* ---------- Winkelmand (staat alleen in de browser van de bezoeker) ---------- */
+const mand = {
+  lees() { let m; try { m = JSON.parse(localStorage.ankMand); } catch { try { m = JSON.parse(name).mand; } catch {} } return Array.isArray(m) ? m : []; },
+  zet(m) { try { localStorage.ankMand = JSON.stringify(m); } catch { try { localStorage.ankMand = JSON.stringify(m.map((x) => ({ ...x, foto: "" }))); } catch { let n = {}; try { n = JSON.parse(name); } catch {} name = JSON.stringify({ ...n, mand: m }); } } this.toon(); },
+  toon() {
+    const n = this.lees().length, a = document.querySelector(".mandje");
+    a.hidden = !n; a.lastChild.textContent = n; a.setAttribute("aria-label", "Winkelmand, " + n + (n === 1 ? " muts" : " mutsen"));
+  },
+};
+mand.toon();
+addEventListener("pageshow", () => mand.toon());
+
 // oude links naar onderdelen van de homepage
 if (location.hash === "#ontwerp" && $("sample")) location.replace("ontwerp.html");
 
@@ -106,11 +118,10 @@ function update() {
 $("reset").onclick = () => { choose(start); viewer?.begin(); };
 // de hoofdomtrek staat onder de kleuren en gaat mee met de bestelling
 try { $("omtrek").value = localStorage.ankMaat || ""; } catch {}
-const maat = () => $("omtrek").value.replace(".", ",") + " cm";
 function maatFout(t) { $("maatfout").textContent = t; $("omtrek").setAttribute("aria-invalid", !!t); }
 $("omtrek").oninput = () => { maatFout(""); try { localStorage.ankMaat = $("omtrek").value; } catch {} };
 $("hoemeet").onclick = () => { viewer?.stop(); $("meetuitleg").showModal(); };
-$("maat").onsubmit = (e) => {
+$("maat").onsubmit = async (e) => {
   e.preventDefault();
   const o = $("omtrek");
   if (!o.checkValidity()) {
@@ -121,37 +132,23 @@ $("maat").onsubmit = (e) => {
   }
   maatFout("");
   viewer?.stop();
-  $("spec").replaceChildren(...labels.map((n, i) => {
-    const li = document.createElement("li"), dot = document.createElement("i"), code = document.createElement("span");
-    dot.style.background = shades[colors[i]];
-    code.textContent = kleurnaam(colors[i]);
-    li.append(dot, n.replace(" ", "\u00a0"), code);
-    return li;
-  }));
-  const omtrek = document.createElement("li"), cm = document.createElement("span");
-  cm.textContent = maat(); omtrek.className = "omtrek"; omtrek.append("Hoofdomtrek", cm); $("spec").append(omtrek);
-  $("voorbeeld").hidden = !viewer;
-  if (viewer) $("voorbeeld").src = viewer.foto();
-  document.querySelector(".na").hidden = true;
-  $("summary").showModal();
+  const m = mand.lees();
+  if (m.length >= 5) return maatFout("Je winkelmand is vol: er passen 5 mutsen in een bestelling.");
+  $("order").disabled = true; // tegen dubbel klikken
+  mand.zet([...m, { kleuren: colors.slice(), omtrek: Number(o.value), foto: await plaatje().catch(() => "") }]);
+  location.href = "winkelmand.html";
 };
-const bestelling = () =>
-  "Hoi Michel,\n\nIk wil graag een Laidback beanie bestellen.\n\n" +
-  labels.map((n, i) => n + ": Katia " + kleurnaam(colors[i])).join("\n") +
-  "\nHoofdomtrek: " + maat() + "\n\nNaam: " + $("naam").value.trim() +
-  "\nE-mailadres: " + $("email").value.trim() + "\nTelefoonnummer: " + $("telefoon").value.trim() +
-  "\n\nZijn deze kleuren beschikbaar en wat is de levertijd?\n";
-$("request").onsubmit = (e) => {
-  e.preventDefault();
-  document.querySelector(".na").hidden = false;
-  location.href = "mailto:info@ankmutsen.nl?subject=Bestelling%20Ank%20muts&body=" + encodeURIComponent(bestelling());
-};
-$("copy").onclick = async (e) => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(bestelling()); b.textContent = "Gekopieerd"; }
-  catch { b.textContent = "Kopiëren lukt niet in deze browser"; }
-  setTimeout(() => (b.textContent = "Kopieer je bestelling"), 2500);
-};
+addEventListener("pageshow", () => ($("order").disabled = false));
+// een klein plaatje van de muts voor in de winkelmand
+async function plaatje() {
+  if (!viewer) return "";
+  const im = new Image(), c = document.createElement("canvas");
+  im.src = viewer.foto();
+  await im.decode();
+  c.width = 360; c.height = Math.round((360 * im.height) / im.width);
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL("image/webp", 0.8);
+}
 $("save").onclick = () => {
   const url = viewer.foto(), name = "Ank-" + colors.join("-") + ".png";
   if (saver) {
