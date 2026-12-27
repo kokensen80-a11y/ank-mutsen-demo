@@ -104,7 +104,22 @@ function update() {
   delen.forEach((d, i) => viewer?.kleur(d, shades[colors[i]]));
 }
 $("reset").onclick = () => { choose(start); viewer?.begin(); };
-$("order").onclick = () => {
+// de hoofdomtrek staat onder de kleuren en gaat mee met de bestelling
+try { $("omtrek").value = localStorage.ankMaat || ""; } catch {}
+const maat = () => $("omtrek").value.replace(".", ",") + " cm";
+function maatFout(t) { $("maatfout").textContent = t; $("omtrek").setAttribute("aria-invalid", !!t); }
+$("omtrek").oninput = () => { maatFout(""); try { localStorage.ankMaat = $("omtrek").value; } catch {} };
+$("hoemeet").onclick = () => { viewer?.stop(); $("meetuitleg").showModal(); };
+$("maat").onsubmit = (e) => {
+  e.preventDefault();
+  const o = $("omtrek");
+  if (!o.checkValidity()) {
+    const v = o.validity;
+    maatFout(v.rangeUnderflow || v.rangeOverflow ? "Klopt dit? Vul een maat in tussen 30 en 75 cm." : v.stepMismatch ? "Gebruik hooguit één cijfer achter de komma." : "Vul eerst je hoofdomtrek in.");
+    o.focus();
+    return;
+  }
+  maatFout("");
   viewer?.stop();
   $("spec").replaceChildren(...labels.map((n, i) => {
     const li = document.createElement("li"), dot = document.createElement("i"), code = document.createElement("span");
@@ -113,6 +128,8 @@ $("order").onclick = () => {
     li.append(dot, n.replace(" ", "\u00a0"), code);
     return li;
   }));
+  const omtrek = document.createElement("li"), cm = document.createElement("span");
+  cm.textContent = maat(); omtrek.className = "omtrek"; omtrek.append("Hoofdomtrek", cm); $("spec").append(omtrek);
   $("voorbeeld").hidden = !viewer;
   if (viewer) $("voorbeeld").src = viewer.foto();
   document.querySelector(".na").hidden = true;
@@ -121,7 +138,7 @@ $("order").onclick = () => {
 const bestelling = () =>
   "Hoi Michel,\n\nIk wil graag een Laidback beanie bestellen.\n\n" +
   labels.map((n, i) => n + ": Katia " + kleurnaam(colors[i])).join("\n") +
-  "\nHoofdomtrek: " + $("omtrek").value + " cm\n\nNaam: " + $("naam").value.trim() +
+  "\nHoofdomtrek: " + maat() + "\n\nNaam: " + $("naam").value.trim() +
   "\nE-mailadres: " + $("email").value.trim() + "\nTelefoonnummer: " + $("telefoon").value.trim() +
   "\n\nZijn deze kleuren beschikbaar en wat is de levertijd?\n";
 $("request").onsubmit = (e) => {
@@ -228,17 +245,16 @@ document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape") menuState(false);
 });
 
-const dialog = $("summary");
-if (dialog) {
-  function dismiss() {
+for (const dialog of document.querySelectorAll("dialog")) {
+  const dismiss = () => {
     if (reduced.matches) return dialog.close();
     dialog.classList.add("leaving");
     setTimeout(() => {
       dialog.close();
       dialog.classList.remove("leaving");
     }, 185);
-  }
-  $("closeDialog").onclick = $("wijzig").onclick = dismiss;
+  };
+  dialog.querySelectorAll(".sluit,#wijzig").forEach((b) => (b.onclick = dismiss));
   dialog.oncancel = (e) => {
     e.preventDefault();
     dismiss();
@@ -345,7 +361,6 @@ if (!reduced.matches) {
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 /* Meetvideo: speelt zodra je de uitleg opent */
 for (const v of document.querySelectorAll(".meetvideo")) {
-  const d = v.closest("details");
-  d.addEventListener("toggle", () => { if (!d.open) v.pause(); else if (!reduced.matches) v.play().catch(() => {}); });
-  if (dialog) dialog.addEventListener("close", () => v.pause());
+  const d = v.closest("details,dialog"), speel = () => { if (!d.open) v.pause(); else if (!reduced.matches) v.play().catch(() => {}); };
+  new MutationObserver(speel).observe(d, { attributeFilter: ["open"] });
 }

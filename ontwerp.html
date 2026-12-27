@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#c7e6fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ank">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico?v=d78787eb" sizes="48x48"><link rel="icon" href="img/icoon-192.png?v=84cc192c" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=0968ef90">
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=850cc7b4">
+<link rel="stylesheet" href="styles.css?v=7c6fad86">
 </head>
 <body class="design-page">
 <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
@@ -55,10 +55,18 @@
             >De tinten zijn indicatief. Ik check de voorraad bij je
             bestelling.</small
           >
+          <form id="maat" novalidate>
+          <div class="maatrij">
+            <label for="omtrek">Hoofdomtrek</label>
+            <button type="button" id="hoemeet">Hoe meet ik dit?</button>
+            <span class="cm"><input id="omtrek" name="omtrek" type="number" inputmode="decimal" step="0.1" min="30" max="75" aria-describedby="maatfout" required /> cm</span>
+          </div>
+          <p id="maatfout" role="alert"></p>
           <div class="between price">
             <b>€ 50</b><span>+ € 4,55 verzending</span>
           </div>
           <button class="btn" id="order">Bestel je muts</button>
+          </form>
         </article>
         <div class="viewer">
           <div class="doek" id="doek"></div>
@@ -73,20 +81,17 @@
         </div>
       </section>
     <dialog id="summary" aria-labelledby="bestelTitel">
-      <button id="closeDialog" aria-label="Sluiten">×</button>
+      <button class="sluit" aria-label="Sluiten">×</button>
       <h2 id="bestelTitel">Bestel je muts</h2>
       <div class="gekozen">
         <img id="voorbeeld" alt="Jouw muts" hidden />
-        <ul id="spec" aria-label="Gekozen kleuren"></ul>
-        <button type="button" id="wijzig">Kleuren aanpassen</button>
+        <ul id="spec" aria-label="Gekozen kleuren en maat"></ul>
+        <button type="button" id="wijzig">Kleuren of maat aanpassen</button>
       </div>
       <form id="request">
         <label>Naam<input id="naam" name="naam" autocomplete="name" required /></label>
         <label>E-mailadres<input id="email" name="email" type="email" autocomplete="email" required /></label>
         <label>Telefoonnummer<input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required /></label>
-        <label>Hoofdomtrek in cm<input id="omtrek" name="omtrek" type="number" inputmode="decimal" step="0.1" min="30" max="75" aria-describedby="meet" required /></label>
-        <div class="meethulp"><p id="meet">Meet net boven je wenkbrauwen en oren.</p>
-        <details><summary>Bekijk hoe je meet</summary><div class="answer"><video class="meetvideo" src="img/meten.mp4?3" poster="img/meten.webp?3" width="720" height="720" muted loop playsinline controls preload="none" aria-label="Uitleg in beeld: begin opzij net boven je oor, ga met het meetlint net boven je wenkbrauwen helemaal rond en lees je maat af."></video></div></details></div>
         <p class="som"><b>€ 54,55</b> inclusief verzending. Hiervan gaat € 10 naar het Prinses Máxima Centrum.</p>
         <button class="btn">Bestel via e-mail</button>
         <p class="uitleg">Je bestelling opent als e-mail aan Michel. Verstuur die zelf. Betalen doe je pas na zijn reactie.</p>
@@ -95,9 +100,15 @@
         </p>
       </form>
     </dialog>
+    <dialog id="meetuitleg" aria-labelledby="meetTitel">
+      <button class="sluit" aria-label="Sluiten">×</button>
+      <h2 id="meetTitel">Zo meet je je hoofd</h2>
+      <p>Leg een soepel meetlint net boven je wenkbrauwen en oren, helemaal rond. Het aantal centimeters is je hoofdomtrek.</p>
+      <video class="meetvideo" src="img/meten.mp4?3" poster="img/meten.webp?3" width="720" height="720" muted loop playsinline controls preload="none" aria-label="Uitleg in beeld: begin opzij net boven je oor, ga met het meetlint net boven je wenkbrauwen helemaal rond en lees je maat af."></video>
+    </dialog>
 </main>
 
 <div class="dock"><a href="index.html"><svg><use href="#homeicon" /></svg>Home</a><a href="portfolio.html"><svg><use href="#grid" /></svg>Portfolio</a><a href="ontwerp.html" class="active" aria-current="page"><svg><use href="#hat" /></svg>Ontwerp</a><a href="mijn-verhaal.html"><svg><use href="#boek" /></svg>Verhaal</a><a href="contact.html"><svg><use href="#mail" /></svg>Contact</a></div>
-<script src="kleuren.js?v=a2fd9b75" defer></script><script src="script.js?v=a81a9367" defer></script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="kleuren.js?v=a2fd9b75" defer></script><script src="script.js?v=b9452734" defer></script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
