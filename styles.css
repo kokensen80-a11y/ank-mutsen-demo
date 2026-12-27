@@ -1712,7 +1712,17 @@ footer {border-top:5px solid var(--oud)}
 
 /* ---------- Infaden: verborgen vanaf het eerste beeld, script.js laat ze binnenkomen ---------- */
 @media screen {
-  .js :is(.copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, #gallery a, #vragen > details, footer .slot > *, footer .socials a):not(.in) {opacity:0}
+  .js :is(.copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, .tekst, #gallery a, #vragen > details, footer .slot > *, footer .socials a):not(.in) {opacity:0}
 }
 .in {animation:binnenkomen .7s var(--wacht,0ms) cubic-bezier(.2,.7,.25,1) backwards}
 @keyframes binnenkomen {from {opacity:0;translate:0 18px}}
+/* voorwaarden en privacy */
+.tekst {max-width:680px}
+.tekst h2 {font-size:clamp(25px,2.6vw,32px);line-height:1.15;letter-spacing:-.03em;margin:38px 0 10px}
+.tekst p,.tekst ul {margin:0 0 14px;font-size:17px;line-height:1.6;white-space:normal}
+.tekst ul {padding-left:22px}
+.tekst li {margin:0 0 6px}
+.tekst a,.wettelijk a {text-decoration:underline;text-underline-offset:4px}
+.tekst .datum {margin-top:34px;font-size:15px}
+.wettelijk a {display:inline-block;padding:6px 0;margin-right:18px}
+#kassa .klein a {text-decoration:underline;text-underline-offset:3px}

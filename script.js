@@ -334,7 +334,7 @@ if (document.documentElement.classList.contains("js")) {
       for (const el of rij) if (!el.classList.contains("in")) toon(el, nr++);
     }
   });
-  document.querySelectorAll(".copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, #gallery a, #vragen > details, footer .slot > *, footer .socials a").forEach((el) => kijker.observe(el));
+  document.querySelectorAll(".copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, .tekst, #gallery a, #vragen > details, footer .slot > *, footer .socials a").forEach((el) => kijker.observe(el));
 }
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 /* Meetvideo: speelt zodra je de uitleg opent */
