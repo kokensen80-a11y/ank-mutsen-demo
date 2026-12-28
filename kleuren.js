@@ -45,7 +45,7 @@ const palette = [
   ["69", "#79777a", "grijs"],
   ["12", "#a6a09c", "lichtgrijs"],
   ["112", "#e5c7c9", "lichtroze"],
-  ["67", "#e6b5c1", "lichtroze"],
+  ["67", "#e6b5c1", "roze"],
   ["83", "#deaea4", "zalmroze"],
   ["53", "#d7a9ae", "poederroze"],
   ["54", "#b25d72", "oudroze"],

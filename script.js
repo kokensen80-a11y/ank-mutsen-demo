@@ -60,17 +60,29 @@ if ($("ontwerp")) ontwerppagina();
 if ($("sample")) hero();
 
 /* ---------- Portfolio ---------- */
-if ($("gallery")) MUTSEN.slice(0, $("gallery").dataset.aantal || MUTSEN.length).forEach(([name, ...codes], i) => {
+function tegel(name, codes, src, i) {
   const link = document.createElement("a"), img = new Image(), action = document.createElement("span");
-  link.href = "ontwerp.html#" + codes.join("-");
+  link.href = codes ? "ontwerp.html#" + codes.join("-") : "ontwerp.html";
   img.alt = "";
   img.width = img.height = 800;
   if (i > 5) img.loading = "lazy";
-  img.src = "img/site" + (i < 6 ? (i + 1) % 6 : i) + ".jpg";
-  action.textContent = "Pas kleuren aan";
+  img.src = src;
+  action.textContent = codes ? "Pas kleuren aan" : "Ontwerp je muts";
   link.append(img, name, action);
-  $("gallery").append(link);
-});
+  return link;
+}
+if ($("gallery")) {
+  const g = $("gallery"), vast = () => { if (!g.children.length) g.append(...MUTSEN.slice(0, g.dataset.aantal || MUTSEN.length).map(([name, ...codes], i) => tegel(name, codes, "img/site" + (i < 6 ? (i + 1) % 6 : i) + ".jpg", i))); };
+  // mutsen die Michel in de app toevoegt staan vooraan; duurt het laden te lang, dan komen de vaste foto's alvast
+  if (g.dataset.aantal) vast();
+  else {
+    setTimeout(vast, 1200);
+    fetch("/api/portfolio").then((r) => (r.ok ? r.json() : [])).catch(() => []).then((l) => {
+      vast();
+      if (Array.isArray(l)) g.prepend(...l.map((p, i) => tegel(p.naam, p.kleuren, "/api/portfolio/" + p.id + ".jpg", i)));
+    });
+  }
+}
 
 function ontwerppagina() {
 /* ---------- Ontwerppagina ---------- */
@@ -355,6 +367,8 @@ if (document.documentElement.classList.contains("js")) {
     }
   });
   document.querySelectorAll(".copy h1, .copy p, .actions, .product, .ribbon > span, .ribbon > a, .story > *, .kolommen > *, .citaat figure, .block:not(.winkel) > h1, .block:not(.winkel) > h2, .block:not(.winkel) > p, .tekst, #gallery a, #vragen > details, footer .slot > *, footer .socials a").forEach((el) => kijker.observe(el));
+  // het portfolio komt iets later binnen
+  if ($("gallery")) new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((el) => kijker.observe(el)))).observe($("gallery"), { childList: true });
 }
 if ("serviceWorker" in navigator && !ingesloten && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 /* Meetvideo: speelt zodra je de uitleg opent */
