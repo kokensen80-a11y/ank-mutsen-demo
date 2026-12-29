@@ -11,7 +11,6 @@ const MUTSEN = [
   ["Pastel", "11", "68", "67", "45"],
   ["Karamel", "37", "10", "46", "10"],
   ["Regenboog", "108", "4", "80", "109"],
-  ["Olijfgroen", "70", "80", "101", "4"],
   ["Duin", "81", "99", "113", "68"],
   ["Sintels", "108", "101", "113", "101"],
   ["Nazomer", "71", "80", "108", "10"],
@@ -72,7 +71,7 @@ function tegel(name, codes, src, i) {
   return link;
 }
 if ($("gallery")) {
-  const g = $("gallery"), vast = () => { if (!g.children.length) g.append(...MUTSEN.slice(0, g.dataset.aantal || MUTSEN.length).map(([name, ...codes], i) => tegel(name, codes, "img/site" + (i < 6 ? (i + 1) % 6 : i) + ".jpg", i))); };
+  const g = $("gallery"), vast = () => { if (!g.children.length) g.append(...MUTSEN.slice(0, g.dataset.aantal || MUTSEN.length).map(([name, ...codes], i) => tegel(name, codes, "img/site" + (i + 1) + ".jpg", i))); };
   // mutsen die Michel in de app toevoegt staan vooraan; duurt het laden te lang, dan komen de vaste foto's alvast
   if (g.dataset.aantal) vast();
   else {
